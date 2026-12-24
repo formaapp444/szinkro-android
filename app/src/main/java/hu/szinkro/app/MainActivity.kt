@@ -1,4 +1,3 @@
-
 package hu.szinkro.app
 
 import android.app.Activity
@@ -19,6 +18,8 @@ class MainActivity : Activity() {
     private val white = Color.WHITE
     private val muted = Color.rgb(170, 185, 210)
 
+    private lateinit var status: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -27,8 +28,8 @@ class MainActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(24, 50, 24, 24)
+            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            setPadding(dp(24), dp(36), dp(24), dp(24))
             setBackgroundColor(bg)
         }
 
@@ -37,10 +38,9 @@ class MainActivity : Activity() {
             textSize = 36f
             letterSpacing = 0.08f
             setTextColor(white)
-            typeface = Typeface.DEFAULT_BOLD
+            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
             gravity = Gravity.CENTER
         }
-
         root.addView(logo, matchWrap())
 
         val subtitle = TextView(this).apply {
@@ -50,44 +50,41 @@ class MainActivity : Activity() {
             setTextColor(cyan)
             gravity = Gravity.CENTER
         }
-
-        root.addView(subtitle, matchWrap())
+        root.addView(subtitle, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(36)
+        ))
 
         val intro = TextView(this).apply {
             text = "Érts minden párbeszédet.\nNe maradj le egyetlen küldetésről sem."
             textSize = 17f
             setTextColor(muted)
             gravity = Gravity.CENTER
-            setPadding(0, 35, 0, 35)
+            setPadding(0, dp(28), 0, dp(28))
         }
-
         root.addView(intro, matchWrap())
 
-        val status = TextView(this).apply {
+        status = TextView(this).apply {
             text = "A SZINKRO készen áll!"
             textSize = 16f
             setTextColor(white)
             gravity = Gravity.CENTER
-            setPadding(16, 20, 16, 20)
+            setPadding(dp(16), dp(16), dp(16), dp(16))
             setBackgroundColor(panel)
         }
-
         root.addView(status, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 75
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(76)
         ))
 
         val camera = makeButton("📷  KAMERÁS FELIRATFORDÍTÁS")
         root.addView(camera, buttonParams())
-
         camera.setOnClickListener {
-            status.text = "A kamerás fordító hamarosan érkezik!"
+            status.text = "A kamerás fordítómodul fejlesztés alatt áll."
         }
 
         val voice = makeButton("🎙  ÉLŐ BESZÉDFORDÍTÁS")
         root.addView(voice, buttonParams())
-
         voice.setOnClickListener {
-            status.text = "A magyar hangos tolmács hamarosan érkezik!"
+            status.text = "A beszédfordító modul fejlesztés alatt áll."
         }
 
         val footer = TextView(this).apply {
@@ -97,33 +94,37 @@ class MainActivity : Activity() {
             setTextColor(muted)
             gravity = Gravity.CENTER
         }
-
         root.addView(footer, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 70
-        ))
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(64)
+        ).apply {
+            topMargin = dp(12)
+        })
 
         setContentView(root)
     }
 
-    private fun makeButton(label: String) =
-        Button(this).apply {
-            text = label
-            textSize = 13f
-            isAllCaps = false
-            setTextColor(white)
-            setBackgroundColor(Color.rgb(34, 65, 105))
-        }
+    private fun makeButton(label: String) = Button(this).apply {
+        text = label
+        textSize = 13f
+        isAllCaps = false
+        gravity = Gravity.CENTER
+        minHeight = dp(58)
+        setPadding(dp(12), dp(8), dp(12), dp(8))
+        setTextColor(white)
+        setBackgroundColor(Color.rgb(34, 65, 105))
+    }
 
-    private fun matchWrap() =
-        LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
+    private fun matchWrap() = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+    )
 
-    private fun buttonParams() =
-        LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 60
-        ).apply {
-            topMargin = 15
-        }
+    private fun buttonParams() = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT, dp(60)
+    ).apply {
+        topMargin = dp(14)
+    }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
 }
