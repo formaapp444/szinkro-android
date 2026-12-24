@@ -20,7 +20,7 @@ jobs:
 
       - name: Unpack SZINKRO source ZIP
         run: |
-          ZIP_FILE="SZINKRO-ANDROID-v1.1.1.zip"
+          ZIP_FILE="SZINKRO-ANDROID-v1.1.2.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "ERROR: $ZIP_FILE was not found in the repository root."
@@ -64,7 +64,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SZINKRO-APK-v1.1.1
+          name: SZINKRO-APK-v1.1.2
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
