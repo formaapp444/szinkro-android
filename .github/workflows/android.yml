@@ -1,24 +1,50 @@
 
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+name: SZINKRO Android Build
 
-    <application
-        android:allowBackup="true"
-        android:label="SZINKRO"
-        android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.NoActionBar"
-        android:usesCleartextTraffic="false">
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+permissions:
+  contents: read
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
 
-        </activity>
-    </application>
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
 
-</manifest>
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SZINKRO-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
