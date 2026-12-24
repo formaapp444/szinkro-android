@@ -19,11 +19,11 @@ jobs:
 
       - name: Unpack uploaded project ZIP
         run: |
-          if [ ! -f "SZINKRO-ANDROID.zip" ]; then
-            echo "HIBA: A repository gyokerben nem talalhato SZINKRO-ANDROID.zip"
+          if [ ! -f "SZINKRO-ANDROID-v1.1.0.zip" ]; then
+            echo "HIBA: A repository gyokerben nem talalhato SZINKRO-ANDROID-v1.1.0.zip"
             exit 1
           fi
-          unzip -o "SZINKRO-ANDROID.zip" -d .
+          unzip -o "SZINKRO-ANDROID-v1.1.0.zip" -d .
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
